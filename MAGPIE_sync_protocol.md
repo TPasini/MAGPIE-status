@@ -1,0 +1,70 @@
+# MAGPIE – sync protocol between Claude sessions
+
+*For the Claude Code session on lofar10 (data reduction) and the cloud session that keeps Notion up to date. Read it at the start of every MAGPIE session on lofar10.*
+
+## Roles
+- **lofar10 session (VS Code):** downloads, calibrates (MEPI), self-calibrates, images, runs QA and measurements. It reports what it did. It does not edit the Notion project pages.
+- **Cloud session + daily sync task:** reads the reports and updates the Notion databases (Scheduling blocks, Galaxy groups) and the MAGPIE page. It does not touch data on lofar10.
+- **Thomas** decides anything marked "Needs decision".
+
+## Channel 1 – GitHub repo `TPasini/MAGPIE-status` (private)
+Clone on lofar10, e.g. `/iranet/groups/ulu/t.pasini/MAGPIE/status-repo`.
+
+```
+STATUS.md            # short human summary, overwritten at each update
+status/blocks.csv    # one row per scheduling block (pilot + MAGPIE)
+status/groups.csv    # one row per (group, band)
+log/YYYY-MM-DD.md    # what was done that day, appended
+```
+
+`status/blocks.csv` header:
+```
+block,band,sb_id,capture_block_id,obs_date,state,data_path,notes
+```
+- `block`: e.g. `MAGPIE_L_01` or `Pilot L_RA10`, exactly as in Notion.
+- `state`: one of `Draft (OPT)`, `Submitted`, `Observed`, `Downloaded`, `Calibrated`, `Imaged`, `QA done`, `Failed / re-observe`.
+
+`status/groups.csv` header:
+```
+group,band,status,rms_uJy_beam,central_agn,morphology,polarised,notes
+```
+- `group`: eRASS1 name, e.g. `J141834.6-27`.
+- `band`: `L` or `UHF`.
+- `status`: one of `Not observed`, `Observed`, `Calibrated`, `Imaged`, `Done`, `Problem`.
+- `central_agn`: `TBD`, `Detected` or `Upper limit`.
+- `morphology`: any of `Compact`, `Jets/lobes`, `Extended/diffuse`, `Remnant/filaments`, `Bent/head-tail`, separated by `;`.
+- `polarised`: `TBD`, `Yes` or `No`.
+
+**Rules**
+- Commit and push at the end of every working chunk. The commit message is a one-line summary.
+- **Never put rdb links or tokens, passwords, or data files in the repo.** Paths to data on lofar10 are fine.
+- Numbers must come from files or measurements, never estimated. State the convention when relevant: S ∝ ν^α with α < 0; H0 = 70, Ωm = 0.3.
+
+## Channel 2 – Notion "MAGPIE log" database
+Data source: `collection://42730d66-7091-81b9-92d5-000bcd9478d4`, under the page "MAGPIE · MeerKAT Large Programme 2026".
+
+For each meaningful event, add one row (only if the Notion connector is available in this session):
+
+| Property | Value |
+|---|---|
+| Entry | one-line title, e.g. "L_03 calibrated with MEPI" |
+| Date | today |
+| Source | `lofar10` |
+| Step | Download, Calibration (MEPI), Self-cal, Imaging, QA, Polarisation, Science, Pipeline/code or Other |
+| Status | Done, In progress, Problem or Needs decision |
+| Blocks / Groups | relations to the Scheduling blocks / Galaxy groups rows, if you can resolve them; otherwise write the names in Details |
+| Details | numbers (rms, fluxes, flags), problems, decisions needed |
+| Files | paths on lofar10 |
+| GitHub ref | commit hash of the matching push |
+| Synced | leave **unchecked**: the daily sync checks it |
+
+Other Notion IDs:
+- Scheduling blocks: `collection://42430d66-7091-814a-aca1-000b4bbfa743`
+- Galaxy groups: `collection://42430d66-7091-813a-8dc0-000b4583d208`
+
+## Setup on lofar10 (once)
+1. `git clone git@github.com:TPasini/MAGPIE-status.git` (or HTTPS with a fine-grained token limited to that repo).
+2. Notion connector for Claude Code: `claude mcp add --transport http notion https://mcp.notion.com/mcp`, then `/mcp` inside Claude Code to authenticate. Open the URL it prints in a local browser.
+3. Make Claude Code read this file at the start of MAGPIE sessions: put it in the repo and reference it from `CLAUDE.md` in the MAGPIE working directory.
+
+If the Notion connector cannot be set up on lofar10, GitHub alone is enough: the daily sync reads the repo too.
