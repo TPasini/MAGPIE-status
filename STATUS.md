@@ -1,14 +1,27 @@
 # MAGPIE – status
 
-*Last update: 2026-11-29 (initial state, cloud session).*
+*Last update: 2026-11-29 17:00 CET (lofar10 session).*
 
-- **MAGPIE LP (SCI-20261101-TP-01):** 31 blocks (16 L + 15 UHF) prepared as drafts in the OPT, to be submitted by Thomas. No data yet. 267 groups, all "Not observed".
-- **Pilot (SCI-20241101-TP-01):** 6 blocks observed and imaged with the old pipeline; to be re-processed from raw visibilities with MEPI.
-  - 5 capture blocks restaged and AVAILABLE on the SARAO archive.
-  - L_RA10 (1743882499): first restage request lost; requested again on 2026-11-29 (job 43954), still ARCHIVED.
-  - J103007.9-35 and J134905.3-30 observed at +Dec: no data on those groups.
-  - UHF_RA15: no scan tagged polcal, but 3C286 observed as gaincal (~12.7 min), probably usable as polcal.
+- **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. Waiting for observations; no data yet. 267 groups, all "Not observed".
+- **Survey domain:** 280 groups = 267 MAGPIE + 13 pilot.
+  - J103007.9-35 and J134905.3-30 are excluded from the sample (PI, 2026-11-29). The 2024 OPT pointed them at Dec +35°19′ and +30°17′; the raw MS phase centres confirm this. There are no data on these groups.
+  - J092007.9+33 is processed but excluded from the statistics (Dec +33.8°).
+  - Reference list on lofar10: `MAGPIE/config/sample_exclusions.csv`.
+- **Pilot (SCI-20241101-TP-01):** re-processing from raw visibilities with MEPI has started.
+  - 5/6 blocks downloaded to lofar10 as raw MSs (mvftoms, no applycal) and checked: 4 correlations, 4096 channels, no calibration applied. The median |phase| on the bandpass calibrator is 90–96°; calibrated data would give < 1°.
+  - MEPI crosscal + splittgt has been running on these 5 blocks in parallel since 2026-11-29 16:00–16:30.
+  - UHF_RA15 and RA10 use 3C286, and RA04 uses 3C138 (J0521+1638). In both cases MEPI picks the polcal by name.
+  - L_RA10 (1743882499): restage job 43954 still pending. Download and MEPI start as soon as the link is available.
+- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `3bba475`):
+  - several gaincals per block;
+  - 3C286/3C138 polcal models from Perley et al. 2026;
+  - a polcal that is also a gaincal keeps its setjy model;
+  - `exclude_targets`.
+  - The PR to `main` is pending, to be agreed with fdg.
 
 ## Open items
-- Submit the 31 MAGPIE drafts once the OPT project is Active (Thomas).
-- Download the pilot data on lofar10 (Thomas has the rdb links) and start the MEPI re-processing.
+- Check the MEPI crosscal plots of the 5 pilot blocks (bandpass, leakage, Xf, secondaries) when the runs finish (lofar10).
+- Pilot L_RA10: download and calibrate once the restage completes.
+- Ionospheric RM of the polcal scans (`polcal_iono_rm`, spinifex). It is 0 in the pilot runs, so Xf absorbs the ionospheric rotation of the polcal scan.
+- facetselfcal: pin the newest version when the MAGPIE data start to arrive.
+- MEPI PR from `magpie` to `main` (Thomas + fdg).
