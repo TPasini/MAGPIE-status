@@ -12,11 +12,12 @@
   - MEPI crosscal + splittgt has been running on these 5 blocks in parallel since 2026-11-29 16:00–16:30.
   - UHF_RA15 and RA10 use 3C286, and RA04 uses 3C138 (J0521+1638). In both cases MEPI picks the polcal by name.
   - L_RA10 (1743882499): restage job 43954 still pending. Download and MEPI start as soon as the link is available.
-- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `3bba475`):
+- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `7969499`):
   - several gaincals per block;
   - 3C286/3C138 polcal models from Perley et al. 2026;
   - a polcal that is also a gaincal keeps its setjy model;
-  - `exclude_targets`.
+  - `exclude_targets`;
+  - automatic refant: central, least-flagged antenna.
   - The PR to `main` is pending, to be agreed with fdg.
 
 ## Open items
