@@ -1,6 +1,6 @@
 # MAGPIE – status
 
-*Last update: 2026-11-29 17:00 CET (lofar10 session).*
+*Last update: 2026-11-30 12:45 CET (lofar10 session).*
 
 - **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. Waiting for observations; no data yet. 267 groups, all "Not observed".
 - **Survey domain:** 280 groups = 267 MAGPIE + 13 pilot.
@@ -9,21 +9,25 @@
   - Reference list on lofar10: `MAGPIE/config/sample_exclusions.csv`.
 - **Pilot (SCI-20241101-TP-01):** re-processing from raw visibilities with MEPI has started.
   - 5/6 blocks downloaded to lofar10 as raw MSs (mvftoms, no applycal) and checked: 4 correlations, 4096 channels, no calibration applied. The median |phase| on the bandpass calibrator is 90–96°; calibrated data would give < 1°.
-  - MEPI crosscal + splittgt has been running on these 5 blocks in parallel since 2026-11-29 16:00–16:30.
+  - First MEPI pass (crosscal + splittgt) done on all 5 blocks (rc=0). Polcal QA: leakage good (fraction within 0.1–0.6%); EVPA rotated by the unmodelled ionospheric RM of the polcal scan, and UHF_RA10 Xf had a 180° jump above 0.87 GHz (MEPI xyamb wrap bug).
+  - Fix tested on UHF_RA10 (re-run from pol_cal, 2026-11-30): polcal RM fitted = −0.77 rad/m², residual after the 2nd pass 0.00 ± 0.04; Xf continuous; polcal EVPA = model + iono within ±2° (median −0.6°), fraction within 0.2%, V/I < 0.03%. UHF_RA10 calibrated.
+  - L_RA04, L_RA15, UHF_RA04, UHF_RA15: re-running from pol_cal in fit mode since 2026-11-30 12:37 (old per-target MSs kept as *.MS.old_xyamb until QA).
   - UHF_RA15 and RA10 use 3C286, and RA04 uses 3C138 (J0521+1638). In both cases MEPI picks the polcal by name.
   - L_RA10 (1743882499): restage job 43954 still pending. Download and MEPI start as soon as the link is available.
-- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `7969499`):
+- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `5db13e1`):
   - several gaincals per block;
   - 3C286/3C138 polcal models from Perley et al. 2026;
   - a polcal that is also a gaincal keeps its setjy model;
   - `exclude_targets`;
-  - automatic refant: central, least-flagged antenna.
+  - automatic refant: central, least-flagged antenna;
+  - xyamb: X-Y phase 180° ambiguity resolved by continuity in frequency, anchored to the polcal model;
+  - `polcal_iono_rm = 'fit'` (default in the MAGPIE template): the polcal ionospheric RM is measured on the data and put in the polcal model (two-pass Xf).
   - The PR to `main` is pending, to be agreed with fdg.
 
 ## Open items
-- Check the MEPI crosscal plots of the 5 pilot blocks (bandpass, leakage, Xf, secondaries) when the runs finish (lofar10).
+- Polcal QA of the 4 fit-mode re-runs when they finish; then delete the *.MS.old_xyamb copies (ask Thomas).
 - Pilot L_RA10: download and calibrate once the restage completes.
 - Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
-- Ionospheric RM of the polcal scans (`polcal_iono_rm`, spinifex). It is 0 in the pilot runs, so Xf absorbs the ionospheric rotation of the polcal scan.
+- spinifex predicts polcal RMs 1–1.4 rad/m² larger (in absolute value) than measured on the data: to check with another IONEX product / RMextract (matters for absolute target EVPAs / RM, not for Xf).
 - facetselfcal: pin the newest version when the MAGPIE data start to arrive.
 - MEPI PR from `magpie` to `main` (Thomas + fdg).
