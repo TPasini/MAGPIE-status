@@ -1,8 +1,8 @@
 group,band,status,rms_uJy_beam,central_agn,morphology,polarised,notes
 J122946.7+08,L,Imaged,,TBD,,TBD,
 J122946.7+08,UHF,Imaged,,TBD,,TBD,
-J151828.4-24,L,Imaged,,TBD,,TBD,
-J151828.4-24,UHF,Imaged,,TBD,,TBD,
+J151828.4-24,L,Done,19,Detected,Extended/diffuse;Remnant/filaments,Yes,NGC 5903; published Pasini et al. 2026 A&A 715 A417 (old pilot reduction)
+J151828.4-24,UHF,Done,38,Detected,Extended/diffuse;Remnant/filaments,Yes,NGC 5903; published Pasini et al. 2026 A&A 715 A417 (old pilot reduction)
 J103007.9-35,L,Problem,,TBD,,TBD,pilot observed at +Dec (sign typo in 2024 OPT; confirmed on raw MS phase centre): no data; EXCLUDED from the sample (PI 2026-11-29); survey domain = 267 + 13 pilot = 280
 J103007.9-35,UHF,Problem,,TBD,,TBD,pilot observed at +Dec (sign typo in 2024 OPT; confirmed on raw MS phase centre): no data; EXCLUDED from the sample (PI 2026-11-29); survey domain = 267 + 13 pilot = 280
 J131523.7-16,L,Imaged,,TBD,,TBD,
@@ -17,8 +17,8 @@ J184717.9-63,L,Imaged,,TBD,,TBD,
 J184717.9-63,UHF,Imaged,,TBD,,TBD,
 J045854.4-00,L,Imaged,,TBD,,TBD,
 J045854.4-00,UHF,Imaged,,TBD,,TBD,
-J105026.1-12,L,Imaged,,TBD,,TBD,
-J105026.1-12,UHF,Imaged,,TBD,,TBD,
+J105026.1-12,L,Done,18,Detected,Extended/diffuse,TBD,NGC 3411; published Pasini et al. 2026 A&A 715 A417 (old pilot reduction)
+J105026.1-12,UHF,Done,19,Detected,Extended/diffuse,TBD,NGC 3411; published Pasini et al. 2026 A&A 715 A417 (old pilot reduction)
 J082321.6+04,L,Imaged,,TBD,,TBD,
 J082321.6+04,UHF,Imaged,,TBD,,TBD,
 J042712.5-62,L,Imaged,,TBD,,TBD,
