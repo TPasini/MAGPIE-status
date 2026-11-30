@@ -23,6 +23,7 @@
 ## Open items
 - Check the MEPI crosscal plots of the 5 pilot blocks (bandpass, leakage, Xf, secondaries) when the runs finish (lofar10).
 - Pilot L_RA10: download and calibrate once the restage completes.
+- Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
 - Ionospheric RM of the polcal scans (`polcal_iono_rm`, spinifex). It is 0 in the pilot runs, so Xf absorbs the ionospheric rotation of the polcal scan.
 - facetselfcal: pin the newest version when the MAGPIE data start to arrive.
 - MEPI PR from `magpie` to `main` (Thomas + fdg).
