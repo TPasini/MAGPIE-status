@@ -40,6 +40,24 @@ group,band,status,rms_uJy_beam,central_agn,morphology,polarised,notes
 - **Never put rdb links or tokens, passwords, or data files in the repo.** Paths to data on lofar10 are fine.
 - Numbers must come from files or measurements, never estimated. State the convention when relevant: S ∝ ν^α with α < 0; H0 = 70, Ωm = 0.3.
 
+## Figures (one "who is who" image per group)
+Every group gets at least one image in its Notion page, so it can be recognised at a glance.
+
+Files go in `figures/` in the repo, named `<group>_<kind>.png` with `<group>` the eRASS1 name:
+- `overlay` (**required** once a group is Imaged): radio emission on the DESI Legacy Survey optical image (DR10, or DSS where not covered), field ~2×LLS or at least 6′. Label the BGG and any other relevant galaxy, show the beam and a scale bar in kpc (H0 = 70, Ωm = 0.3).
+- `UHF`, `L` or `UHF_L` (optional): the radio images alone, with rms and beam stated in the caption.
+- `spix` (optional): spectral index map, S ∝ ν^α with α < 0, with its error map if available.
+
+Rules:
+- PNG, ≤ 1 MB each (quantise or downsample if needed), made only from final images. These are quick-look figures, not data: never put FITS or tables in the repo.
+- Each new figure is listed in `figures/index.csv`:
+  ```
+  group,file,caption,source,notion_uploaded_utc
+  ```
+  `source` is `lofar10 <date>` or the paper reference; `notion_uploaded_utc` is empty until it is on Notion.
+- **Upload to Notion: the lofar10 session does it**, because the cloud workspace cannot reach the Notion file-upload endpoint. Use the Notion MCP `notion-create-file-upload`, POST the file with curl, then add it to the group's page (Galaxy groups DB) under a `## Images` heading, with the caption underneath. Then fill `notion_uploaded_utc` and push.
+- The daily cloud sync lists in "Reduction status" every row of `figures/index.csv` whose `notion_uploaded_utc` is empty, and every Imaged/Done group that has no `overlay`.
+
 ## Channel 2 – Notion "MAGPIE log" database
 Data source: `collection://42730d66-7091-81b9-92d5-000bcd9478d4`, under the page "MAGPIE · MeerKAT Large Programme 2026".
 
