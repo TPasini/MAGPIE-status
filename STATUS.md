@@ -25,7 +25,7 @@
   - The PR to `main` is pending, to be agreed with fdg.
 
 ## Open items
-- Polcal QA of the 4 fit-mode re-runs when they finish; then delete the *.MS.old_xyamb copies (ask Thomas).
+- Polcal QA of the 4 fit-mode re-runs when they finish; then delete each block's *.MS.old_xyamb copies (Thomas OK 2026-11-30; UHF_RA10 copies already deleted).
 - Pilot L_RA10: download and calibrate once the restage completes.
 - Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
 - spinifex predicts polcal RMs 1–1.4 rad/m² larger (in absolute value) than measured on the data: to check with another IONEX product / RMextract (matters for absolute target EVPAs / RM, not for Xf).
