@@ -1,6 +1,6 @@
 # MAGPIE – status
 
-*Last update: 2026-12-01 14:00 CET (lofar10 session).*
+*Last update: 2026-12-01 18:35 CET (lofar10 session).*
 
 - **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. Waiting for observations; no data yet. 267 groups, all "Not observed".
 - **Survey domain:** 280 groups = 267 MAGPIE + 13 pilot.
@@ -15,7 +15,7 @@
   - UHF_RA15 re-run (2026-12-01) with Xf outlier handling (MEPI 88cd0f9): the RFI-corrupted Xf chunks at 0.626–0.666 GHz are replaced by interpolation from the neighbouring channels (not flagged, so the target data are kept). Xf smooth over the band; polcal EVPA median −1.0°, max 5.4° (0.59 GHz); target flags unchanged (12–25% at 621–671 MHz).
   - UHF_RA15 and RA10 use 3C286, and RA04 uses 3C138 (J0521+1638). In both cases MEPI picks the polcal by name.
   - L_RA10 (1743882499): restage job 43954 still pending. Download and MEPI start as soon as the link is available.
-- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `88cd0f9`):
+- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `1e7811f`):
   - several gaincals per block;
   - 3C286/3C138 polcal models from Perley et al. 2026;
   - a polcal that is also a gaincal keeps its setjy model;
