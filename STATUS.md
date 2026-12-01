@@ -1,6 +1,6 @@
 # MAGPIE – status
 
-*Last update: 2026-11-30 16:50 CET (lofar10 session).*
+*Last update: 2026-12-01 14:00 CET (lofar10 session).*
 
 - **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. Waiting for observations; no data yet. 267 groups, all "Not observed".
 - **Survey domain:** 280 groups = 267 MAGPIE + 13 pilot.
@@ -12,9 +12,10 @@
   - First MEPI pass (crosscal + splittgt) done on all 5 blocks (rc=0). Polcal QA: leakage good (fraction within 0.1–0.6%); EVPA rotated by the unmodelled ionospheric RM of the polcal scan, and UHF_RA10 Xf had a 180° jump above 0.87 GHz (MEPI xyamb wrap bug).
   - Fix tested on UHF_RA10 (re-run from pol_cal, 2026-11-30): polcal RM fitted = −0.77 rad/m², residual after the 2nd pass 0.00 ± 0.04; Xf continuous; polcal EVPA = model + iono within ±2° (median −0.6°), fraction within 0.2%, V/I < 0.03%. UHF_RA10 calibrated.
   - L_RA04, L_RA15, UHF_RA04, UHF_RA15 re-run from pol_cal in fit mode (2026-11-30, rc=0). Fitted polcal RM: −0.96, −3.09, −0.78, −3.10 rad/m²; residual after the 2nd pass ≤ 0.02. Polcal EVPA = model + iono: median −2.6° (L_RA04, 3C138, constant offset), −0.8°, −0.9°, −1.0°; max 5° (UHF_RA15 at 0.59 GHz). Fraction within 0.6%, V/I < 0.05%. **All 5 pilot blocks calibrated.** Old per-target MS copies deleted after QA.
+  - UHF_RA15 re-run (2026-12-01) with Xf outlier handling (MEPI 88cd0f9): the RFI-corrupted Xf chunks at 0.626–0.666 GHz are replaced by interpolation from the neighbouring channels (not flagged, so the target data are kept). Xf smooth over the band; polcal EVPA median −1.0°, max 5.4° (0.59 GHz); target flags unchanged (12–25% at 621–671 MHz).
   - UHF_RA15 and RA10 use 3C286, and RA04 uses 3C138 (J0521+1638). In both cases MEPI picks the polcal by name.
   - L_RA10 (1743882499): restage job 43954 still pending. Download and MEPI start as soon as the link is available.
-- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `5db13e1`):
+- **MEPI** (revoltek/mepi, branch `magpie`, HEAD `88cd0f9`):
   - several gaincals per block;
   - 3C286/3C138 polcal models from Perley et al. 2026;
   - a polcal that is also a gaincal keeps its setjy model;
@@ -22,10 +23,10 @@
   - automatic refant: central, least-flagged antenna;
   - xyamb: X-Y phase 180° ambiguity resolved by continuity in frequency, anchored to the polcal model;
   - `polcal_iono_rm = 'fit'` (default in the MAGPIE template): the polcal ionospheric RM is measured on the data and put in the polcal model (two-pass Xf).
+  - xyamb: Xf channels more than 20° off their neighbours (RFI) are replaced by interpolation.
   - The PR to `main` is pending, to be agreed with fdg.
 
 ## Open items
-- UHF_RA15: Xf is noisy (±30–60°) in the 10-MHz chunks at 0.626–0.666 GHz, where 76–91% of the polcal data are RFI-flagged; the calibrated polcal is still consistent. Possible MEPI improvement: flag Xf chunks that deviate from a smooth trend (to decide with Thomas).
 - Pilot L_RA10: download and calibrate once the restage completes.
 - Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
 - spinifex predicts polcal RMs 1–1.4 rad/m² larger (in absolute value) than measured on the data: to check with another IONEX product / RMextract (matters for absolute target EVPAs / RM, not for Xf).
