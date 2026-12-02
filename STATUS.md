@@ -24,11 +24,11 @@
   - xyamb: X-Y phase 180° ambiguity resolved by continuity in frequency, anchored to the polcal model;
   - `polcal_iono_rm = 'fit'` (default in the MAGPIE template): the polcal ionospheric RM is measured on the data and put in the polcal model (two-pass Xf).
   - xyamb: Xf channels more than 20° off their neighbours (RFI) are replaced by interpolation.
-  - The PR to `main` is pending, to be agreed with fdg.
+  - Changes stay on `magpie` for now; the merge into `main` will be discussed later with fdg.
 
 ## Open items
 - Pilot L_RA10: download and calibrate once the restage completes.
 - Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
 - spinifex predicts polcal RMs 1–1.4 rad/m² larger (in absolute value) than measured on the data: to check with another IONEX product / RMextract (matters for absolute target EVPAs / RM, not for Xf).
 - facetselfcal: pinned to 23.1.0 in the new MEPI container `mepi.simg` (since 2026-12-01; first real run still to check).
-- MEPI PR from `magpie` to `main` (Thomas + fdg).
+- MEPI merge `magpie` → `main`: postponed (Thomas + fdg, later).
