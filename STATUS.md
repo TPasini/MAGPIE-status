@@ -34,6 +34,6 @@
 - Pilot images (lofar10): make the `overlay` PNG (radio on DESI Legacy Survey optical) for each of the 14 other pilot groups as soon as their MEPI images are ready, and upload it to the group's Notion page under "## Images" (see protocol, section Figures). Also upload the 4 PNGs already in `figures/` for NGC 3411 and NGC 5903.
 - spinifex predicts polcal RMs 1–1.4 rad/m² larger (in absolute value) than measured on the data: to check with another IONEX product / RMextract (matters for absolute target EVPAs / RM, not for Xf).
 - facetselfcal: pinned to 23.1.0 in the new MEPI container `mepi.simg` (since 2026-12-01; first real run still to check).
-- MEPI merge `magpie` → `main`: postponed (Thomas + fdg, later). Tell fdg/Henrik about the WSClean 3.8 `-reorder` bug (it affects `main`).
+- MEPI merge `magpie` → `main`: postponed (Thomas + fdg, later). Tell fdg/Henrik about the WSClean 3.8 `-reorder` bug (it affects `main`). Already fixed upstream in WSClean master (MR !1098, commit 72284030, 2026-12-10), not yet in a release; only v3.8 is affected (bug introduced after v3.7).
 - UHF Stokes I deficit of 3C286 (4–9%) in the polcal image check: investigate.
 - First LP block with J1939-6342 as bandpass/flux cal (never used in the pilot): check by hand.
