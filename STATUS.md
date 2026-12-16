@@ -2,7 +2,7 @@
 
 *Last update: 2026-12-14 09:30 CET (lofar10 session).*
 
-- **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. Waiting for observations; no data yet. 267 groups, all "Not observed".
+- **MAGPIE LP (SCI-20261101-TP-01):** all 31 blocks (16 L + 15 UHF) submitted in the OPT. First block observed: MAGPIE_L_01 (2026-12-14), raw download running on lofar10 since 2026-12-16. 267 groups, all "Not observed".
 - **Survey domain:** 280 groups = 267 MAGPIE + 13 pilot.
   - J103007.9-35 and J134905.3-30 are excluded from the sample (PI, 2026-11-29). The 2024 OPT pointed them at Dec +35°19′ and +30°17′; the raw MS phase centres confirm this. There are no data on these groups.
   - J092007.9+33 is processed but excluded from the statistics (Dec +33.8°).

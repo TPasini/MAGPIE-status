@@ -1,5 +1,5 @@
 block,band,sb_id,capture_block_id,obs_date,state,data_path,notes
-MAGPIE_L_01,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
+MAGPIE_L_01,L,20261126-0009,1797269652,2026-12-14,Observed,lofar10:/local/work/t.pasini/MAGPIE_raw/MAGPIE_L_01/MAGPIE_L_01_raw.MS,"Observed 2026-12-14 17:36-22:14 UTC, 61 ants, 517 GB in archive; raw download (mvftoms, no applycal) started 2026-12-16 09:06"
 MAGPIE_L_02,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
 MAGPIE_L_03,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
 MAGPIE_L_04,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
