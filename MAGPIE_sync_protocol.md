@@ -47,6 +47,9 @@ Files go in `figures/` in the repo, named `<group>_<kind>.png` with `<group>` th
 - `overlay` (**required** once a group is Imaged): radio emission on the DESI Legacy Survey optical image (DR10, or DSS where not covered), field ~2×LLS or at least 6′. Label the BGG and any other relevant galaxy, show the beam and a scale bar in kpc (H0 = 70, Ωm = 0.3).
 - `UHF`, `L` or `UHF_L` (optional): the radio images alone, with rms and beam stated in the caption.
 - `spix` (optional): spectral index map, S ∝ ν^α with α < 0, with its error map if available.
+- `preselfcal_<BAND>` (**required** for every MAGPIE target once its MEPI per-target MS exists): Stokes I quick-look of the MEPI-calibrated MS, before any self-calibration.
+- `selfcal_<BAND>` (**required** after facetselfcal): the same image made from the self-calibrated MS in `targets/<TARGET>/<BAND>band/`.
+  The two must be made identically (same WSClean parameters, image size, cell, weighting, colour scale and stretch) so the improvement can be judged by eye; the caption gives rms, peak, dynamic range (peak/rms) and beam. On Notion they go side by side under `## Images` of the group page, pre-selfcal first.
 
 Rules:
 - PNG, ≤ 1 MB each (quantise or downsample if needed), made only from final images. These are quick-look figures, not data: never put FITS or tables in the repo.
