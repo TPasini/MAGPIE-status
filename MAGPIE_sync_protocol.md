@@ -49,7 +49,8 @@ Files go in `figures/` in the repo, named `<group>_<kind>.png` with `<group>` th
 - `spix` (optional): spectral index map, S ∝ ν^α with α < 0, with its error map if available.
 - `preselfcal_<BAND>` (**required** for every MAGPIE target once its MEPI per-target MS exists): Stokes I quick-look of the MEPI-calibrated MS, before any self-calibration.
 - `selfcal_<BAND>` (**required** after facetselfcal): the same image made from the self-calibrated MS in `targets/<TARGET>/<BAND>band/`.
-  The two must be made identically (same WSClean parameters, image size, cell, weighting, colour scale and stretch) so the improvement can be judged by eye; the caption gives rms, peak, dynamic range (peak/rms) and beam. On Notion they go side by side under `## Images` of the group page, pre-selfcal first.
+  The two must be made identically (same WSClean parameters, image size, cell, weighting, colour scale and stretch) so the improvement can be judged by eye; the caption gives rms, peak, dynamic range (peak/rms) and beam.
+  Imaging (Thomas, 2026-12-17): WSClean with the parameters of the final facetselfcal image (config/facetselfcal_pilot_reference_full_config.txt: robust -0.5, multiscale, 12 channels-out, uv-min 80 lambda). PNG with two panels at the same colour scale: zoom on the group (~2xR500) and the full primary-beam field. On Notion they go side by side under `## Images` of the group page, pre-selfcal first.
 
 Rules:
 - PNG, ≤ 1 MB each (quantise or downsample if needed), made only from final images. These are quick-look figures, not data: never put FITS or tables in the repo.
