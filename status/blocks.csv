@@ -1,5 +1,5 @@
 block,band,sb_id,capture_block_id,obs_date,state,data_path,notes
-MAGPIE_L_01,L,20261126-0009,1797269652,2026-12-14,Downloaded,lofar10:/iranet/groups/ulu/t.pasini/MAGPIE/MAGPIE_raw/MAGPIE_L_01/MAGPIE_L_01_raw.MS,"Observed 2026-12-14 17:36-22:14 UTC, 61 ants; raw MS 823 GB, download OK 2026-12-16 19:40 (2nd attempt), check_raw passed; MEPI running since 19:40"
+MAGPIE_L_01,L,20261126-0009,1797269652,2026-12-14,Calibrated,lofar10:/iranet/groups/ulu/t.pasini/MAGPIE/MAGPIE_raw/MAGPIE_L_01 (raw); MAGPIE_calibrated/MAGPIE_L_01/MS_Files (18 per-target MSs),"Observed 2026-12-14; raw 823 GB; MEPI rc=0 2026-12-18 08:16 (crosscal 13h07, splittgt 23h29 of which aoflagger 16h54 on Lustre); 18 per-target MSs, 4 corr, 922 ch, 8 s"
 MAGPIE_L_02,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
 MAGPIE_L_03,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
 MAGPIE_L_04,L,,,,Submitted,,submitted in the OPT (2026-11-29); waiting for observation
